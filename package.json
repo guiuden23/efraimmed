@@ -1,0 +1,16 @@
+{
+  "name": "efraimmed",
+  "version": "2.26.0",
+  "private": true,
+  "description": "efraimmed — demonstração local",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "admin": "node admin-server.js",
+    "setup": "node setup.js",
+    "test": "node --check dist/app.js && node --check server.js && node --check common.js && node --check control.js && node --check admin-profile.js && node --check admin-server.js && node --check admin/app.js && node --test tests/*.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

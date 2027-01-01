@@ -1,0 +1,9 @@
+.medflow-config.json
+.medflow-admin.json
+data/
+node_modules/
+.openai/
+.DS_Store
+*.log
+.env
+.env.*
