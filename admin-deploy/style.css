@@ -22,3 +22,5 @@
 
 
 .recovery-code-panel{padding:16px;margin:16px 0;border:1px solid #cfe5e1;border-radius:12px;background:#f5faf9}.recovery-code-panel h3{margin:0 0 8px;font-size:15px}.recovery-code-panel .muted{font-size:12px}.recovery-verify{display:flex;align-items:flex-start;gap:8px;margin:14px 0;font-size:13px}.recovery-verify input{accent-color:var(--green);margin-top:3px}.recovery-generated{display:flex;flex-direction:column;gap:8px;padding:14px;background:white;border:1px solid var(--border);border-radius:9px;margin-top:12px}.recovery-generated small{color:var(--muted);font-size:12px}.recovery-generated label{display:flex;flex-direction:column;gap:5px;font-size:12px;font-weight:600}.recovery-generated input{font:600 14px ui-monospace,monospace;letter-spacing:.5px;max-width:100%;padding:10px;border:1px solid var(--border);border-radius:7px}.recovery-expiry{font-size:12px;color:#9a5b14;font-weight:600}.recovery-generated button{align-self:start}
+
+.recovery-history{margin-top:20px}.recovery-history .panelhead{align-items:flex-start}.recovery-history .panelhead p{max-width:760px}.recovery-history td{white-space:nowrap}
