@@ -1,5 +1,7 @@
-# EfraimMed 2.28 — segurança, auditoria e WhatsApp Business
+# EfraimMed 2.29 — cadastro e aprovação administrativa
 ## Publicação e atualização
+
+**Versão 2.29:** siga [ATUALIZAR-2.29.md](ATUALIZAR-2.29.md) antes de publicar. O cadastro gera imediatamente uma clínica pendente, independente de confirmação de e-mail; a liberação depende do Admin. A confirmação Auth pode ser mantida para autenticação segura ou ajustada conforme as instruções e os riscos descritos.
 - Site: https://efraimmed.vercel.app/ ; admin: https://efraimmed-admin.vercel.app/.
 - Repositório conectado ao Vercel deve receber esta versão para não reverter as atualizações em próxima publicação. Principal: build npm run build, saída dist; admin em projeto separado, raiz admin-deploy e saída "." sem build. A rota /admin redireciona para o projeto administrativo. Não exponha service_role, credenciais Meta ou senha de banco no código.
 - npm ci; npm test; npm run build; npm start (3000); npm run admin (3001).
