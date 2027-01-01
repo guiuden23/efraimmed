@@ -127,3 +127,30 @@ input,select,textarea{color:var(--ink);padding:11px 12px;border:1px solid #d8e4e
 
 /* Marca efraimmed: adaptação à largura do menu */
 .brand{letter-spacing:-1.4px}.brandmark{flex:none}.sidebar .brand{font-size:25px;margin-left:5px}.nav .brand{font-size:27px}@media(max-width:760px){.nav .brand{font-size:23px;letter-spacing:-1px}.nav .brandmark{width:33px;height:33px;margin-right:6px}}@media(max-width:350px){.nav .brand{font-size:20px}.nav .brandmark{width:30px;height:30px}.nav .brandmark .icon{width:22px;height:22px}}
+
+
+/* Account security and recovery */
+.password-card-heading{display:flex;align-items:center;gap:13px;margin-bottom:22px}
+.password-card-heading h2{margin:0 0 4px}
+.password-card-heading p{margin:0;font-size:13px}
+.password-card-icon,.reset-icon{display:grid;place-items:center;background:#e2f2eb;color:var(--teal-dark);border-radius:15px;flex-shrink:0;width:48px;height:48px}
+.password-card-icon .icon{width:25px;height:25px}
+.password-hint{font-size:13px;line-height:1.6;color:var(--muted);margin:0}
+.password-security-card .error:empty,.reset-card .error:empty{display:none}
+.reset-layout{min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#edf5f1}
+.reset-hero{display:flex;flex-direction:column;justify-content:space-between;position:relative;padding:clamp(30px,5vw,72px);color:#fff;background:linear-gradient(155deg,#103f42e8 0%,#113d4355 47%,#103d43eb 100%),url('./clinic.webp') center/cover}
+.reset-hero .brand{color:#fff;align-self:flex-start}
+.reset-hero .brand>span:last-child{color:#bde6c3}
+.reset-hero .brandmark{background:#c7e7bc;color:#153d43}
+.reset-hero-copy{max-width:510px;padding-bottom:24px}
+.reset-hero-copy h2{font:800 clamp(32px,4vw,53px)/1.12 Manrope,Arial,sans-serif;letter-spacing:-1.9px;margin:0 0 18px;color:#fff}
+.reset-hero-copy p{font-size:17px;line-height:1.7;color:#e3f4ed;max-width:400px;margin:0}
+.reset-main{display:grid;place-items:center;padding:clamp(28px,6vw,80px);background:radial-gradient(ellipse at 95% 4%,#c9e8d6 0,transparent 52%),radial-gradient(ellipse at 2% 93%,#d5ebe7 0,transparent 55%),#f0f7f3}
+.reset-card{width:min(460px,100%);padding:clamp(26px,4vw,43px);background:#fff;border:1px solid #ffffff;border-radius:24px;box-shadow:0 24px 65px #163d4320,0 4px 12px #163d4308}
+.reset-icon{width:58px;height:58px;margin-bottom:23px;border-radius:18px}
+.reset-icon .icon{width:30px;height:30px}
+.reset-card h1{font:800 clamp(26px,3vw,33px)/1.18 Manrope,Arial,sans-serif;letter-spacing:-1px;margin:0 0 12px;color:var(--deep)}
+.reset-intro{color:var(--muted);line-height:1.65;margin:0 0 26px;font-size:15px}
+.reset-card .field input{min-height:48px;border-radius:10px}
+.reset-card .btn{min-height:49px;border-radius:10px;font-weight:700}
+@media(max-width:760px){.reset-layout{grid-template-columns:1fr;grid-template-rows:auto 1fr}.reset-hero{min-height:224px;padding:26px 25px 30px;gap:30px;background-position:center 45%}.reset-hero-copy{padding:0;max-width:430px}.reset-hero-copy h2{font-size:29px;letter-spacing:-.9px;margin-bottom:8px}.reset-hero-copy p{font-size:14px;line-height:1.5}.reset-main{padding:25px 16px 36px;align-items:start}.reset-card{border-radius:19px;max-width:460px}.reset-icon{width:49px;height:49px;margin-bottom:18px}}
