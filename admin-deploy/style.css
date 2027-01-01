@@ -26,3 +26,5 @@
 .recovery-history{margin-top:20px}.recovery-history .panelhead{align-items:flex-start}.recovery-history .panelhead p{max-width:760px}.recovery-history td{white-space:nowrap}
 
 .recovery-row-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.recovery-row-actions .recovery-delete{color:#b33e39;border-color:#f0cfcb;background:#fff}.recovery-row-actions .recovery-delete:hover{background:#fcebea;border-color:#d89792}
+
+.recovery-history .recovery-delete{color:#b33e39;border-color:#f0cfcb;background:white}.recovery-history .recovery-delete:hover{background:#fcebea;border-color:#d89792}

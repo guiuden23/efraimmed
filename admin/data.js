@@ -10,6 +10,7 @@ async function adminApi(route,method='GET',data={}){
  if(route==='/api/login'){const {error}=await sb.auth.signInWithPassword({email:data.user.trim(),password:data.password});if(error)throw Error('E-mail ou senha inválidos.');try{const u=await authorized();return {csrf:'authenticated',user:u.email,profile:profileOf(u)}}catch(e){await sb.auth.signOut({scope:'local'});throw e}}
  if(route==='/api/logout'){await sb.auth.signOut({scope:'local'});return {ok:true}}
  const u=await authorized();
+ if(route==='/api/recovery-history-delete'){return result(sb.rpc('delete_recovery_history_v242',{p_protocol:data.protocol,p_received_at:data.receivedAt}))}
  if(route==='/api/recovery-delete'){return result(sb.rpc('delete_recovery_request_v239',{p_id:data.id}))}
  if(route==='/api/recovery-code'){return result(sb.rpc('issue_recovery_code_v237',{p_request:data.id,p_verified:data.verified===true}))}
  if(route==='/api/session')return {csrf:'authenticated',user:u.email,profile:profileOf(u)};
