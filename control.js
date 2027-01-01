@@ -22,6 +22,10 @@ const view=({keyHash,...safe})=>({...safe,accessStatus:statusOf(safe)});
 const persist=()=>writeAtomic(file,state);
 function audit(action,clinic){state.audit.unshift({time:new Date().toISOString(),action,clinic:clinic.name,id:clinic.id});state.audit=state.audit.slice(0,1000)}
 const fail=(res,status,error)=>json(res,status,{error});
+async function save(table,row){
+ const r=await fetch(new URL('/rest/v1/'+table,setting('SUPABASE_URL','')),{method:'POST',headers:{apikey:setting('SUPABASE_PUBLISHABLE_KEY',''),'Content-Type':'application/json',Prefer:'return=minimal'},body:JSON.stringify(row),signal:AbortSignal.timeout(4000)});
+ if(!r.ok)throw new Error('Supabase '+table+' respondeu '+r.status);
+}
 async function control(req,res,route){
  if(route==='/api/health'&&req.method==='GET')return json(res,200,{status:'online',service:'efraimmed SaaS',uptime:Math.floor(process.uptime()),version:'2.26.0',time:new Date().toISOString()});
  if(route==='/api/client/sync'&&req.method==='POST'){
@@ -39,9 +43,8 @@ async function control(req,res,route){
  if(route==='/api/public/lead'&&req.method==='POST'){
    const b=await body(req);const first=clean(b?.first,80),last=clean(b?.last,80),email=clean(b?.email,254).toLowerCase(),phone=clean(b?.phone,15),audience=b?.audience;
    if(!first||!last||!/^\S+@[^\s@]+\.[^\s@]+$/.test(email)||!/^\d{10,15}$/.test(phone)||!audiences.includes(audience)||b?.consent!==true)return fail(res,400,'Confira os campos e autorize o contato.');
-   if(state.leads.length>=10000)return fail(res,503,'Limite de solicitações atingido.');
-   const lead={id:crypto.randomUUID(),first,last,email,phone,audience,plan:validPlan(b.plan)?b.plan:null,intent:b.intent==='trial'?'trial':'contact',created:now(),status:'Novo'};
-   state.leads.unshift(lead);persist();return json(res,201,{id:lead.id});
+   await save('leads',{first_name:first,last_name:last,email,phone,audience,plan:validPlan(b.plan)?b.plan:null,intent:b.intent==='trial'?'trial':'contact',consent:true});
+   return json(res,201,{ok:true});
  }
  if(route==='/api/public/recovery'&&req.method==='POST'){
    const b=await body(req),email=clean(b?.email,254).toLowerCase(),name=clean(b?.name,80),clinicName=clean(b?.clinic,100),phone=clean(b?.phone,15),message=clean(b?.message,1000);
@@ -51,9 +54,8 @@ async function control(req,res,route){
    const rate=recoveryAttempts.get(ip)||{count:0,until:time+600000};
    if(rate.count>=5)return fail(res,429,'Muitas solicitações. Aguarde alguns minutos e tente novamente.');
    rate.count++;recoveryAttempts.set(ip,rate);
-   if(state.recoveries.length>=10000)return fail(res,503,'Limite de solicitações atingido.');
-   const r={id:crypto.randomUUID(),email,name,clinic:clinicName,phone,message,created:now(),updated:now(),status:'Novo',note:''};
-   state.recoveries.unshift(r);persist();return json(res,201,{id:r.id});
+   await save('recovery_requests',{name,email,clinic_name:clinicName,phone,message,consent:true});
+   return json(res,201,{ok:true});
  }
  if(route==='/api/client/support'&&req.method==='POST'){
    const b=await body(req),c=state.clinics.find(x=>x.id===b?.id);
