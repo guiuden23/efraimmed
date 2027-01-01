@@ -52,9 +52,9 @@ Deno.serve(async req=>{
   if(authErr||!authData.user||authData.user.is_anonymous||!authData.user.email_confirmed_at)return json({ok:false,error:"Sessão inválida."},401,origin);
   const actor=authData.user.id;
   const service=createClient(url,roleKey,{auth:{persistSession:false,autoRefreshToken:false}});
-  const {data:m,error:membershipError}=await service.from("memberships").select("clinic_id,role,clinics(status,plan,subscription_confirmed_at,trial_ends_at)").eq("user_id",actor).maybeSingle();
+  const {data:m,error:membershipError}=await service.from("memberships").select("clinic_id,role,clinics(status,plan,subscription_confirmed_at,trial_ends_at,whatsapp_addon_active,archived_at)").eq("user_id",actor).maybeSingle();
   const clinic:any=m?.clinics;
-  if(membershipError||!m||!["Gestor","Recepção"].includes(m.role)||clinic?.status!=="Ativa"||!["Profissional","Clínica Pro","Enterprise"].includes(clinic?.plan)||(!clinic.subscription_confirmed_at&&(!clinic.trial_ends_at||Date.parse(clinic.trial_ends_at)<=Date.now())))return json({ok:false,error:"WhatsApp indisponível para esta clínica ou perfil."},403,origin);
+  if(membershipError||!m||!["Gestor","Recepção"].includes(m.role)||clinic?.status!=="Ativa"||clinic?.archived_at||(!["Profissional","Clínica Pro","Enterprise"].includes(clinic?.plan)&&clinic?.whatsapp_addon_active!==true)||(!clinic.subscription_confirmed_at&&(!clinic.trial_ends_at||Date.parse(clinic.trial_ends_at)<=Date.now())))return json({ok:false,error:"WhatsApp indisponível para esta clínica ou perfil."},403,origin);
   const clinicId=m.clinic_id;
   const raw=await req.text();
   if(raw.length>16000)return json({ok:false,error:"Requisição muito grande."},413,origin);
@@ -96,3 +96,4 @@ Deno.serve(async req=>{
   return json({ok:false,error:"Ação inválida."},400,origin);
  }catch(e){return json({ok:false,error:e instanceof SafeError?e.message:"Não foi possível concluir a operação de WhatsApp."},200,origin)}
 });
+
