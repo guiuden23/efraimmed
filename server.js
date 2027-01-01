@@ -44,6 +44,18 @@ if (!fs.existsSync(path.join(root, 'index.html'))) {
 const server = http.createServer(async (req, res) => {
   let apiPath;
   try { apiPath = new URL(req.url, 'http://localhost').pathname; } catch { return error(res, 400, 'Endereço inválido.'); }
+  if (apiPath === '/api/db-check' && req.method === 'GET') {
+    try {
+      const key = setting('SUPABASE_PUBLISHABLE_KEY', '');
+      const url = new URL('/rest/v1/todos?select=title&limit=1', setting('SUPABASE_URL', ''));
+      const r = await fetch(url, { headers: { apikey: key }, signal: AbortSignal.timeout(4000) });
+      if (!r.ok) throw new Error('Supabase respondeu ' + r.status);
+      return json(res, 200, { ok: true, rows: await r.json() });
+    } catch (e) {
+      console.error(e.message);
+      return json(res, 502, { ok: false, error: 'Falha ao ler o Supabase' });
+    }
+  }
   if (apiPath.startsWith('/api/')) {
     try { await control(req, res, apiPath); } catch (e) { console.error(e.message); if (!res.headersSent) json(res,e.status||500,{error:e.status?e.message:'Falha interna'}); }
     return;
