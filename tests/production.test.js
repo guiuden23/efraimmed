@@ -27,3 +27,19 @@ test('admin does not approve an additional without payment confirmation',async()
 test('clinic state receives paid entitlements from the database',()=>{const window={Efraim:{}};vm.runInNewContext(read('dist/clinic-data.js'),{window});const c=window.ClinicData.state({status:'Ativa',plan:'Essencial',subscription_confirmed_at:'2027-01-01',whatsapp_addon_active:true,extra_professionals:2,extra_units:1,addon_revision:4});assert.equal(c.plan,'Essencial');assert.equal(c.whatsappAddonActive,true);assert.equal(c.extraProfessionals,2);assert.equal(c.addonRevision,4)});
 
 test('launch prices match across customer and central admin catalogs',()=>{const app=read('dist/app.js'),central=read('admin/data.js');for(const [name,price,old] of [['Essencial','99.90',199],['Profissional','249.90',499],['Clínica Pro','549.90',999],['Enterprise','1499',2499]]){assert.ok(app.includes("name:'"+name+"',price:"+price+",oldPrice:"+old));assert.ok(central.includes(price))}assert.match(app,/<del class="muted"/);for(const p of ['R$ 49,90/mês + consumo','R$ 39,90/mês','R$ 129,90/mês','A partir de R$ 299'])assert.ok(read('admin/app.js').includes(p));});
+
+test('audit timeline explains technical events, preserves original details and filters safely',()=>{
+ const code=read('admin/app.js'),start=code.indexOf('const auditCategories='),end=code.indexOf('\nfunction ',code.indexOf('function audit(){',start)+1);
+ const context=vm.createContext({E:s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),stat:()=>'',title:()=>'',addonCatalog:{whatsapp:{name:'WhatsApp automatizado'}},snapshot:{overview:{audit:[
+  {id:'S-1',source:'server',action:'INSERT · units',clinic:'Clínica X',time:'2027-01-01T06:00:00Z'},
+  {id:'2',source:'admin',action:'Cadastro excluído da listagem e acesso suspenso (arquivado)',clinic:'Clínica UT',time:'2027-01-01T05:00:00Z'},
+  {id:'S-3',source:'server',action:'UPDATE · clinics',clinic:'Clínica X',time:'2027-01-01T04:00:00Z'},
+  {id:'4',source:'admin',action:'Adicional whatsapp: Aprovada (qtd. 1)',clinic:'Clínica X',time:'2027-01-01T03:00:00Z'}
+ ]}}});
+ vm.runInContext(code.slice(start,end),context);
+ let html=vm.runInContext('auditResults()',context);
+ assert.match(html,/Unidade · criação/);assert.match(html,/Cadastro arquivado e acesso suspenso/);assert.match(html,/Os campos modificados não constam/);assert.match(html,/WhatsApp automatizado/);assert.match(html,/INSERT · units/);assert.match(html,/4 de 4 registros/);
+ html=vm.runInContext("auditQuery='clinica ut';auditResults()",context);assert.match(html,/1 de 1 registros/);assert.doesNotMatch(html,/INSERT · units/);
+ html=vm.runInContext("auditQuery='';auditSource='server';auditCategory='update';auditResults()",context);assert.match(html,/1 de 1 registros/);assert.match(html,/UPDATE · clinics/);
+ assert.equal(read('admin/style.css'),read('admin-deploy/style.css'));
+});
