@@ -1,4 +1,4 @@
-'use strict';
+﻿'use strict';
 
 const http = require('node:http');
 const fs = require('node:fs');
@@ -46,14 +46,14 @@ const server = http.createServer(async (req, res) => {
   try { apiPath = new URL(req.url, 'http://localhost').pathname; } catch { return error(res, 400, 'Endereço inválido.'); }
   if (apiPath === '/api/db-check' && req.method === 'GET') {
     try {
-      const key = setting('SUPABASE_PUBLISHABLE_KEY', '');
-      const url = new URL('/rest/v1/todos?select=title&limit=1', setting('SUPABASE_URL', ''));
-      const r = await fetch(url, { headers: { apikey: key }, signal: AbortSignal.timeout(4000) });
+      const key = setting('SUPABASE_SERVICE_ROLE_KEY', '') || setting('SUPABASE_SECRET_KEY', '') || setting('SUPABASE_PUBLISHABLE_KEY', '') || setting('SUPABASE_ANON_KEY', '');
+      const url = new URL('/rest/v1/clinics?select=id&limit=1', setting('SUPABASE_URL', ''));
+      const r = await fetch(url, { headers: { apikey: key, Authorization: 'Bearer ' + key }, signal: AbortSignal.timeout(4000) });
       if (!r.ok) throw new Error('Supabase respondeu ' + r.status);
       return json(res, 200, { ok: true, rows: await r.json() });
     } catch (e) {
       console.error(e.message);
-      return json(res, 502, { ok: false, error: 'Falha ao ler o Supabase' });
+      return json(res, 502, { ok: false, error: 'Falha ao consultar o Supabase' });
     }
   }
   if (apiPath.startsWith('/api/')) {
@@ -72,7 +72,6 @@ const server = http.createServer(async (req, res) => {
   } catch {
     return error(res, 400, 'Endereço inválido.');
   }
-
 
   const filename = path.resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
   const relative = path.relative(root, filename);
