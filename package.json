@@ -1,16 +1,22 @@
 {
   "name": "efraimmed",
-  "version": "2.26.0",
+  "version": "2.27.0",
   "private": true,
-  "description": "efraimmed — demonstração local",
+  "description": "EfraimMed — Supabase Auth e painel administrativo",
   "scripts": {
-    "start": "node server.js",
-    "dev": "node server.js",
-    "admin": "node admin-server.js",
-    "setup": "node setup.js",
-    "test": "node --check dist/app.js && node --check server.js && node --check common.js && node --check control.js && node --check admin-profile.js && node --check admin-server.js && node --check admin/app.js && node --test tests/*.test.js"
+    "start": "npm run build && node production-server.js",
+    "dev": "npm run build && node production-server.js",
+    "admin": "npm run build && node production-server.js",
+    "test": "node --test tests/production.test.js",
+    "build": "node build.js"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.121.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

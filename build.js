@@ -1,0 +1,2 @@
+const fs=require('node:fs'), path=require('node:path'), esbuild=require('esbuild');
+(async()=>{await esbuild.build({entryPoints:['src/supabase.js'],bundle:true,minify:true,format:'iife',outfile:'dist/supabase.js'});fs.mkdirSync('dist/admin',{recursive:true});for(const f of fs.readdirSync('admin'))fs.copyFileSync(path.join('admin',f),path.join('dist/admin',f));})().catch(e=>{console.error(e);process.exit(1)});
