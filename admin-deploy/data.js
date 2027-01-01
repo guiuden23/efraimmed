@@ -1,7 +1,7 @@
 (()=>{
 'use strict';
 const {sb,result,user,isAdmin}=window.Efraim;
-const rates={Essencial:199,Profissional:499,'Clínica Pro':999,Enterprise:2499};
+const rates={Essencial:99.90,Profissional:249.90,'Clínica Pro':549.90,Enterprise:1499};
 const statusOf=c=>c.status==='Ativa'&&!c.subscription_confirmed_at&&(!c.trial_ends_at||Date.parse(c.trial_ends_at)<=Date.now())?'Expirada':c.status;
 const clinicView=(c,access={})=>({...c,lastSeen:access.last_seen||null,created:c.created_at,accessStatus:statusOf(c),requestedPlan:c.requested_plan,trialRequestedAt:c.created_at,trialEndsAt:c.trial_ends_at,trialActivatedAt:c.subscription_confirmed_at,subscriptionRequest:c.subscription_request_plan?{plan:c.subscription_request_plan}:null,units:'—',staff:'—',registration:{name:c.registration_name||c.name,email:access.email||c.registration_email||'Não informado',phone:c.phone,plan:c.plan,consent:c.registration_consent===true}});
 const profileOf=u=>({username:u.email,email:u.email,name:u.user_metadata?.name||'Administrador'});
